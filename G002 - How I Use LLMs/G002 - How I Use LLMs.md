@@ -78,7 +78,7 @@ When you provide a prompt for ChatGPT to respond to, a **tokenizer** first maps 
     <img src="./img/Haiku_Prompt_Tokenization.png" style="width: 600px; height: auto;" />
 </center>
 
-Only the tokens actually get fed into the LLM. The LLM in turn proceeds to use that sequence as basis for mathematical operations, based on which it generates a response autoregressively, one token probability distribution at a time, from which a next token is sampled and appended. This extension to the token input made by the model, i.e. its response, is then transformed back from the token space to the textual space and returned as human-readable text:
+Only the tokens actually get fed into the LLM. The LLM in turn proceeds to use that sequence as a basis for mathematical operations, based on which it generates a response autoregressively, one token probability distribution at a time, from which a next token is sampled and appended. This extension to the token input made by the model, i.e. its response, is then transformed back from the token space to the textual space and returned as human-readable text:
 
 <center>
     <img src="./img/Haiku_Response_Tokenization.png" style="width: 600px; height: auto;" />
@@ -127,7 +127,7 @@ It is essential to keep the *context window limitation* in mind when interacting
 
 Another dimension to consider is *the LLM itself*. In the [last chapter](../G001%20-%20Deep%20Dive%20into%20LLMs/G001%20-%20Deep%20Dive%20into%20LLMs.md), we talked about the *pretraining* and the *post-training* stages in the LLM development cycle. The LLM first is exposed to a vast amount of text data during **pretraining**. This is where the model learns the structure of language and the relationships between words. To an extent, we distill the dataset info and characteristics into the LLM's parameters, turning the LLM into a sort of *lossy compression* of the dataset.
 
-Once *pretraining* concluded, the LLM doesn't yet know anything about the specific task it is supposed to perform.<br>
+Once *pretraining* has concluded, the LLM doesn't yet know anything about the specific task it is supposed to perform.<br>
 At this *post-pretraining* stage, the LLM would only ever be able to generate text as a *continuation of the input*, similar to the text it was trained on. Note also that the pretraining data largely governs the time horizon of the LLM. *The LLM can't know about events that happened after the training data was collected.* (This restriction can be lifted with what's called 'tool use', which we will cover later. For now, pre-training data is all our LLM knows about.)
 
 In the second training stage, **post-training** has the LLM fine-tuned on a task-specific dataset to learn how to perform that task. The task-specific dataset is curated and largely custom-made, e.g., by human labelers contracted by data providers like ScaleAI. The image above points out that *post-training* puts a face on the LLM, giving it a specific *persona* and a set of skills to provide task-specific behavior.
@@ -182,12 +182,12 @@ Anthropic, for example, offers free-tier access to their newest Claude LLM gener
 
 ## Reasoning models and when to use them
 
-Until now, we already hinted at a lot of the shortcomings of LLMs that only underwent supervised fine-tuning (SFT) as the *post-training* step. In the [last chapter](../G001%20-%20Deep%20Dive%20into%20LLMs/G001%20-%20Deep%20Dive%20into%20LLMs.md), we introduced additional post-training with reinforcement learning (RL) to improve the LLM's performance on specific tasks.
+Until now, we have already hinted at a lot of the shortcomings of LLMs that only underwent supervised fine-tuning (SFT) as the *post-training* step. In the [last chapter](../G001%20-%20Deep%20Dive%20into%20LLMs/G001%20-%20Deep%20Dive%20into%20LLMs.md), we introduced additional post-training with reinforcement learning (RL) to improve the LLM's performance on specific tasks.
 
-**Reinforcement learning as a post-training step is a way to teach an LLM to perform a task by enforcing it to make the decisions leading to right outcomes.** A given prompt is responded to multiple times by the LLM. The responses are then evaluated by a reward function, which tells about the response's correctness. The LLM is then trained repeatedly on the prompts and its self-generated subset of correct responses. This encourages the LLM to generate responses that are more accurate and more in line with the task at hand. This approach is also highly automatable. Notably, **we leave the particularities of how exactly correct responses are found by the LLM up to the model itself.**
+**Reinforcement learning as a post-training step is a way to teach an LLM to perform a task by forcing it to make the decisions leading to right outcomes.** A given prompt is responded to multiple times by the LLM. The responses are then evaluated by a reward function, which tells about the response's correctness. The LLM is then trained repeatedly on the prompts and its self-generated subset of correct responses. This encourages the LLM to generate responses that are more accurate and more in line with the task at hand. This approach is also highly automatable. Notably, **we leave the particularities of how exactly correct responses are found by the LLM up to the model itself.**
 
 > [!NOTE]
-> Interestingly, applying reinforcement learning as additional post-training step has been shown to get the LLM to make use of the context window more effectively by producing step-by-step reasoning chains and backtracking, leading towards a final statement of solution. **An LLM that has undergone RL post-training is called a *reasoning model*, as it produces an inner monologue before answering.**
+> Interestingly, applying reinforcement learning as an additional post-training step has been shown to get the LLM to make use of the context window more effectively by producing step-by-step reasoning chains and backtracking, leading towards a final statement of solution. **An LLM that has undergone RL post-training is called a *reasoning model*, as it produces an inner monologue before answering.**
 
 This is what a reasoning model's thinking process might look like:
 
@@ -345,7 +345,7 @@ With a follow-up prompt, this retrieved information can be used to generate a vi
     <img src="./img/ChatGPT_Data_Analysis_Matplotlib.png" style="width: 500px; height: auto;" />
 </center>
 
-This is helpful as in a junior data analyst would produce this kind of analysis. Notice that ChatGPT still hallucinated parts of the response. Where the table stated OpenAI's valuation for 2015 to be `N/A`, the code was just set to $\$0.1\text{M}$ for 2015. **Always read the code. If you can't verify it, do not use it.**
+This is helpful, as in a junior data analyst would produce this kind of analysis. Notice that ChatGPT still hallucinated parts of the response. Where the table stated OpenAI's valuation for 2015 to be `N/A`, the code was just set to $\$0.1\text{M}$ for 2015. **Always read the code. If you can't verify it, do not use it.**
 
 Still, let's continue using the data analysis capabilities further and extrapolate them into a prediction for 2030:
 
@@ -460,7 +460,7 @@ ChatGPT offers some additional features to further enhance the user experience a
 
 **Custom Instructions:** You can define a priming instruction to provide to ChatGPT for each new chat. This can be in the style of a prompt, a set of rules, or a specific context you want ChatGPT to refer to.
 
-An example for a custom instruction would be:
+An example of a custom instruction would be:
 
 ```
 - Be based, i.e. be straight-forward with me and just get to the point

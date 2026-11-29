@@ -49,7 +49,7 @@ We've been in the *Software 2.0* realm for some years now, already. Andrej wrote
 The recent update to "What software can be" emerged from Large Language Models (LLMs).
 Indeed, *Software 3.0* programs an LLM for some specific purpose or set of tasks. However, this does *not* happen on the level of code or training/weights, but through **prompts.**
 
-**Prompts allow to temporarily program multi-purpose LLMs to perform specific tasks for us.** The programming language isn't Python or Java or Lisp, but English, French, Spanish, or any other natural language.
+**Prompts allow us to temporarily program multi-purpose LLMs to perform specific tasks for us.** The programming language isn't Python or Java or Lisp, but English, French, Spanish, or any other natural language.
 
 <center>
 	<img src="./img/software_paradigms.png" style="width: auto; height: 300px;" />
@@ -213,7 +213,7 @@ See also [this great blog post](https://blog.nilenso.com/blog/2025/05/29/ai-assi
 
 We briefly mentioned Tesla's Autopilot already. Self-driving cars are a great example of how AI and logic adapted from LLMs can be used to make sense of the world around us. The integration of Autopilot into Tesla's software stack is a great example of how AI can be embedded into a complex system while also being presented nicely to a user via a GUI.
 
-Self-driving cars are in development for a long time now. Driving is tricky, so a software-stack to automate it reliably is very tricky to attain.<br>
+Self-driving cars have been in development for a long time now. Driving is tricky, so a software-stack to automate it reliably is very tricky to attain.<br>
 **We should tread carefully with how we apply LLMs and, unlike with vibe-coding, apply some seriousness to how we interpret, test and integrate everything. Doing so increases the value of the LLM's application.**
 
 <center>
@@ -232,7 +232,7 @@ This will foreseeably remain a common bottleneck to AI-accelerated software deve
 
 Agents emerge as human-like entities interacting with the world.<br>
 A good idea is to make your tool/product easy for them to interact with.<br>
-This can mean polishing your website's `robots.txt`, or writing a documentation in Markdown, which is easily readable by LLMs.
+This can mean polishing your website's `robots.txt`, or writing documentation in Markdown, which is easily readable by LLMs.
 
 **Make your software's docs structurally legible to LLMs.**
 

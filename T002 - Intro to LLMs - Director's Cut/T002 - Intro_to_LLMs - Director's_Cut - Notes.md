@@ -30,7 +30,7 @@
 Given a large language model (LLM) like [Llama-2-70b](https://ai.meta.com/llama/) by MetaAI. The name, Llama-2-70b, indicates key properties of the language model: It is the second iteration of the Llama model series and it consists of $70$ billion individual parameters. Before DeepSeek V3 and DeepSeek R1, Llama-2-70b was the most powerful model with openly available weights. This means that the specific values for all the model parameters were published along with the model architecture.
 
 > This public release approach stands in contrast to, e.g., OpenAI's GPT-4o.
-> Here, the only thing a user may see and interact with are the inferences and inputs. OpenAI does not share the weights.
+> Here, the only things a user may see and interact with are the inferences and inputs. OpenAI does not share the weights.
 
 Coming back to Llama-2-70b. Essentially, its deployment package consists of just two files:
 - `parameters`: This file is $\sim 140$ GB and contains the $70$ billion weights (2 Bytes per weight with datatype `float16`)
@@ -43,14 +43,14 @@ To really drive this point home, you could just cut internet access, then ask th
 
 <img src="./img/Pasted%20image%2020231123104403.png" width="250" height="auto" />
 
-> With LLMs, the complicated part is attaining the weights based on which the model can generate best possible text.
+> With LLMs, the complicated part is attaining the weights based on which the model can generate the best possible text.
 > We attain the weights through training.
 
 ### Training
 
 **There is no good inference without training first.**<br>Training is quite complex. Other than inference, running it on your laptop is not advised.<br>Often enough the resource demands for training make this flat-out impossible.
 
-Interestingly, MetaAI [published how exactly they trained Llama 2](https://arxiv.org/abs/2307.09288).<br>According to this publication, first, we need text for the model to get exposed to and to learn from. Lots and lots of text that is. The required total of $\sim 10$ TB of text is attained by crawling the web.<br>The untrained model is loaded onto what is called a GPU cluster, where it then gets exposed to this huge dataset. Think of a GPU cluster as a set of servers, each running multiple [specialized, interconnected graphics cards or graphics processing units (GPUs)](https://www.nvidia.com/en-us/data-center/a100/) (not obtainable at BestBuy). As it turns out, specialized GPUs are the best hardware we have for training LLMs. MetaAI had $6,000$ GPUs run for $12$ days for training, which cost them around $\$2$ million. Compared to published figures for closed-source models, this is a low-budget.
+Interestingly, MetaAI [published how exactly they trained Llama 2](https://arxiv.org/abs/2307.09288).<br>According to this publication, first, we need text for the model to get exposed to and to learn from. Lots and lots of text that is. The required total of $\sim 10$ TB of text is attained by crawling the web.<br>The untrained model is loaded onto what is called a GPU cluster, where it then gets exposed to this huge dataset. Think of a GPU cluster as a set of servers, each running multiple [specialized, interconnected graphics cards or graphics processing units (GPUs)](https://www.nvidia.com/en-us/data-center/a100/) (not obtainable at BestBuy). As it turns out, specialized GPUs are the best hardware we have for training LLMs. MetaAI had $6,000$ GPUs run for $12$ days for training, which cost them around $\$2$ million. Compared to published figures for closed-source models, this is a low budget.
 
 > This setup aims to distill knowledge from within the $\sim 10$ TB of text into our desired set of parameters. **You can think of this process as lossy knowledge compression.** This is what LLM training is all about.
 
@@ -136,7 +136,7 @@ The accuracy of the performance in a next word prediction task is a well-predict
 
 > Increasing the amount of training data/tokens ($D$) and the parameter count $N$ has the training loss trend downward, generally.
 
-So, putting algorithmic progress aside, we can boost performance reasonably with tools we have already.<br>Interestingly, we don't really ever care about next word prediction as-is beyond the initial training step, but the performance of finished models on this task serves as good indicator for higher-level evaluations.
+So, putting algorithmic progress aside, we can boost performance reasonably with tools we have already.<br>Interestingly, we don't really ever care about next word prediction as-is beyond the initial training step, but the performance of finished models on this task serves as a good indicator for higher-level evaluations.
 
 > **This is driving the gold rush we see currently.** It's not a race of algorithmic complexity, but, at this point, it's a competition of pure resources, time and scale. Confidence is generally high in the field that just these very very simple (not easy) adjustments result in SOTA (for now). 
 

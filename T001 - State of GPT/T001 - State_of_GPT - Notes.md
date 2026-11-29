@@ -58,7 +58,7 @@ Importantly, pretraining on large amounts of data necessitates the availability 
 
 #### Data Gathering
 
-The core competency of the pretraining step arguably lies in data acquisition and curation, i.e. the gathering of large-scale datasets and their transformation into a clean, unified training format, like listed below for LLaMA LM family.
+The core competency of the pretraining step arguably lies in data acquisition and curation, i.e. the gathering of large-scale datasets and their transformation into a clean, unified training format, as listed below for the LLaMA LM family.
 
 <img src="./img/Pasted%20image%2020231123162506.png" width="300" height="auto"/><br>Source: [LLaMA: Open and Efficient Foundation Language Models](https://arxiv.org/abs/2302.13971)
 
@@ -93,7 +93,7 @@ $<|endoftext|>$ representation is marked red
 > GPTs (Generative Pre-trained Transformers) are based on the [Transformer](https://arxiv.org/abs/1706.03762) architecture. Within a size-restricted, moving context window, the Transformer takes in previously experienced inputs and evaluates a current input in their context, without the prior inputs from said window losing quality in affecting current input interpretation based on the distance between them.
 
 Think of this as feeding contexts and not (just) individual tokens into the GPT.<br>
-Given both a token and its provided predecessors within the context, what's the next token suggested by the model and how does this suggestion compare to what's actually as stated in the dataset?
+Given both a token and its provided predecessors within the context, what's the next token suggested by the model and how does this suggestion compare to what's actually stated in the dataset?
 
 <img src="./img/Pasted%20image%2020231123170040.png" />
 
@@ -134,7 +134,7 @@ Note that the *Reward Model* itself is quite small, and not really useful. Howev
 ### Reinforcement Learning
 
 Again, a large set of prompts, i.e. inputs to our LLM, is acquired from human contractors. Low in quantity, high in quality.
-We expose our LLM to it, again producing multiple answers per prompt. But now we keep the *Reward Model fixed*. It was trained and now serves as reasonably dependable indicator for response quality of our large LLM. We do not need the ranking of answers to be done by a human anymore.
+We expose our LLM to it, again producing multiple answers per prompt. But now we keep the *Reward Model fixed*. It was trained and now serves as a reasonably dependable indicator for response quality of our large LLM. We do not need the ranking of answers to be done by a human anymore.
 
 <img src="./img/Pasted%20image%2020231123184003.png" />
 
